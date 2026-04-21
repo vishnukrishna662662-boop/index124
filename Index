@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Premium Ice Cream Shop</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.20), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.12), transparent 25%),
+      linear-gradient(135deg, #ff4ecd, #ffb86b, #7a5cff, #ff6b6b);
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero {
+    text-align: center;
+    padding: 28px 16px 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    opacity: 0.95;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    min-height: 360px;
+    padding: 18px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    backdrop-filter: blur(6px);
+  }
+
+  .card:hover {
+    transform: translateY(-10px) rotateX(8deg) rotateY(-8deg);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.25);
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .ice-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 5px auto 10px;
+    filter: drop-shadow(0 14px 18px rgba(0,0,0,0.22));
+    animation: float 3s ease-in-out infinite;
+    border-radius: 24px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .card h2 {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-top: 6px;
+  }
+
+  .desc {
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 10px 0 12px;
+    opacity: 0.95;
+    min-height: 48px;
+  }
+
+  .rate {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #fff7b2;
+  }
+
+  .btn {
+    width: 100%;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(45deg, #ff8a00, #ff006a, #7a5cff);
+    background-size: 200% 200%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+    animation: btnGlow 5s ease infinite;
+  }
+
+  @keyframes btnGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+  }
+
+  .cart {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    padding: 20px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(6px);
+  }
+
+  .cart h2 {
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+  }
+
+  .cart-list {
+    list-style: none;
+    margin-top: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+
+  .cart-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .cart-list .item-name {
+    font-weight: 700;
+    display: block;
+  }
+
+  .cart-list .item-price {
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+
+  .empty {
+    opacity: 0.85;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding: 10px 2px;
+  }
+
+  .total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
+  .clear {
+    margin-top: 12px;
+    width: 100%;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(45deg, #222, #444);
+  }
+
+  .clear:hover {
+    opacity: 0.95;
+  }
+
+  .pay {
+    margin-top: 12px;
+    width: 100%;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+  }
+
+  .pay:hover {
+    transform: scale(1.03);
+  }
+
+  .payment-box {
+    margin-top: 15px;
+    text-align: center;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.12);
+  }
+
+  .payment-box img {
+    width: 220px;
+    height: 220px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 16px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px 10px 30px;
+    opacity: 0.95;
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .cart {
+      position: relative;
+      top: auto;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding-top: 20px;
+    }
+
+    .layout {
+      padding: 14px;
+      gap: 16px;
+    }
+
+    .products {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      min-height: auto;
+      border-radius: 22px;
+    }
+
+    .ice-img {
+      width: 130px;
+      height: 130px;
+    }
+
+    .cart {
+      padding: 16px;
+      border-radius: 22px;
+    }
+
+    .cart-list {
+      max-height: none;
+    }
+
+    .payment-box img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+    }
+
+    .btn,
+    .clear,
+    .pay {
+      padding: 14px 16px;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>Premium Ice Cream Shop</h1>
+    <p>Colorful 3D ice cream website with mobile-friendly design, rates, and cart</p>
+  </div>
+
+  <div class="layout">
+    <section class="products">
+
+      <div class="card">
+        <div class="badge">Best Seller</div>
+        <img class="ice-img" src="https://cdn-icons-png.flaticon.com/512/1754/1754246.png" alt="Chocolate Ice Cream">
+        <h2>Chocolate</h2>
+        <p class="desc">Rich, creamy, premium chocolate flavor with a smooth finish.</p>
+        <div class="rate">Rate: ₹20</div>
+        <button class="btn" onclick="addItem('Chocolate', 20)">Add to List</button>
+      </div>
+
+      <div class="card">
+        <div class="badge">Fresh & Fruity</div>
+        <img class="ice-img" src="https://cdn-icons-png.flaticon.com/512/1754/1754262.png" alt="Strawberry Ice Cream">
+        <h2>Strawberry</h2>
+        <p class="desc">Sweet strawberry cream with a bright, fruity premium taste.</p>
+        <div class="rate">Rate: ₹30</div>
+        <button class="btn" onclick="addItem('Strawberry', 30)">Add to List</button>
+      </div>
+
+      <div class="card">
+        <div class="badge">Tropical</div>
+        <img class="ice-img" src="https://cdn-icons-png.flaticon.com/512/1754/1754253.png" alt="Mango Ice Cream">
+        <h2>Mango</h2>
+        <p class="desc">Fresh mango delight with a sweet tropical luxury style.</p>
+        <div class="rate">Rate: ₹50</div>
+        <button class="btn" onclick="addItem('Mango', 50)">Add to List</button>
+      </div>
+
+      <div class="card">
+        <div class="badge">Classic</div>
+        <img class="ice-img" src="https://cdn-icons-png.flaticon.com/512/1754/1754258.png" alt="Vanilla Ice Cream">
+        <h2>Vanilla</h2>
+        <p class="desc">Smooth and classic vanilla made for a premium taste experience.</p>
+        <div class="rate">Rate: ₹60</div>
+        <button class="btn" onclick="addItem('Vanilla', 60)">Add to List</button>
+      </div>
+
+      <div class="card">
+        <div class="badge">Cool Choice</div>
+        <img class="ice-img" src="https://cdn-icons-png.flaticon.com/512/1754/1754250.png" alt="Blueberry Ice Cream">
+        <h2>Blueberry</h2>
+        <p class="desc">A cool berry flavor with soft cream and premium color style.</p>
+        <div class="rate">Rate: ₹50</div>
+        <button class="btn" onclick="addItem('Blueberry', 50)">Add to List</button>
+      </div>
+
+      <div class="card">
+        <div class="badge">Luxury Taste</div>
+        <img class="ice-img" src="https://cdn-icons-png.flaticon.com/512/1754/1754249.png" alt="Pista Ice Cream">
+        <h2>Pista</h2>
+        <p class="desc">Nuts, cream, and a royal green premium flavor in every bite.</p>
+        <div class="rate">Rate: ₹10</div>
+        <button class="btn" onclick="addItem('Pista', 10)">Add to List</button>
+      </div>
+
+    </section>
+
+    <aside class="cart">
+      <h2>Added List 🛒</h2>
+      <p class="empty" id="emptyText">No products added yet. Click “Add to List” to see items here.</p>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="total">Total: ₹<span id="totalAmount">0</span></div>
+
+      <div class="payment-box">
+        <h3>UPI Payment Scanner</h3>
+        <p style="font-size:14px; margin-top:6px;">Click to generate QR for your total amount</p>
+        <img id="upiQr" alt="UPI QR Code">
+        <button class="pay" onclick="generateQR()">Generate QR</button>
+      </div>
+
+      <button class="clear" onclick="clearCart()">Clear List</button>
+    </aside>
+  </div>
+
+  <footer>
+    © 2026 Premium Ice Cream Shop
+  </footer>
+
+<script>
+  const cartList = document.getElementById("cartList");
+  const totalAmount = document.getElementById("totalAmount");
+  const emptyText = document.getElementById("emptyText");
+  const upiQr = document.getElementById("upiQr");
+
+  let cart = [];
+  let total = 0;
+
+  function addItem(name, price) {
+    cart.push({ name, price });
+    total += price;
+    renderCart();
+  }
+
+  function renderCart() {
+    cartList.innerHTML = "";
+
+    if (cart.length === 0) {
+      emptyText.style.display = "block";
+      upiQr.style.display = "none";
+      upiQr.src = "";
+    } else {
+      emptyText.style.display = "none";
+    }
+
+    cart.forEach((item, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <div>
+          <span class="item-name">${index + 1}. ${item.name}</span>
+          <span class="item-price">₹${item.price}</span>
+        </div>
+        <button onclick="removeItem(${index})" style="
+          border:none;
+          border-radius:12px;
+          padding:8px 12px;
+          cursor:pointer;
+          background:#ff4d4d;
+          color:#fff;
+          font-weight:bold;
+        ">Remove</button>
+      `;
+      cartList.appendChild(li);
+    });
+
+    totalAmount.textContent = total;
+  }
+
+  function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    total = 0;
+    renderCart();
+  }
+
+  function generateQR() {
+    if (total === 0) {
+      alert("Cart is empty!");
+      return;
+    }
+
+    const upiId = "yourupiid@upi";   // replace with your real UPI ID
+    const payeeName = "Premium Ice Cream Shop";
+    const note = "Ice Cream Order";
+    const amount = total.toFixed(2);
+
+    const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&tn=${encodeURIComponent(note)}&am=${amount}&cu=INR`;
+
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiLink)}`;
+    upiQr.src = qrUrl;
+    upiQr.style.display = "block";
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
